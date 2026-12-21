@@ -143,10 +143,10 @@ Se perder o acesso por SSH, use *VM → Console* no Proxmox, que não passa pelo
 ### 2.5 Preparar o sistema
 
 ```bash
-sudo apt update && sudo apt full-upgrade -y && sudo apt install -y qemu-guest-agent git caddy unattended-upgrades
+sudo apt update && sudo apt full-upgrade -y && sudo apt install -y qemu-guest-agent curl git caddy unattended-upgrades
 ```
 
-O `unattended-upgrades` instala as atualizações de segurança automaticamente. Num LXC, o `qemu-guest-agent` não é necessário.
+O `curl` é necessário para instalar o Tailscale no passo 2.8; a instalação mínima do Debian não o inclui. O `unattended-upgrades` instala as atualizações de segurança automaticamente. Num LXC, o `qemu-guest-agent` não é necessário.
 
 ### 2.6 Baixar o app
 
@@ -181,6 +181,8 @@ O Tailscale cria uma rede privada entre seus aparelhos: dá HTTPS com certificad
 ```bash
 curl -fsSL https://tailscale.com/install.sh | sh && sudo tailscale up
 ```
+
+Se aparecer `curl: comando não encontrado`, instale-o com `sudo apt install -y curl` e repita. O `tailscale up` mostra um link: abra-o no navegador para autorizar a VM na sua conta do Tailscale.
 
 No painel do Tailscale, em *DNS*, ative **MagicDNS** e **HTTPS Certificates**. Depois:
 
