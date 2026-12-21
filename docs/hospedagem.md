@@ -61,13 +61,13 @@ Daqui em diante, cada envio ao `main` atualiza o GitHub Pages sozinho em um ou d
 | CPU | 1 vCPU, tipo `host` | 1 núcleo |
 | RAM | 1 GB | 512 MB |
 | Disco | 16 GB | 8 GB |
-| Sistema | Debian 12, só com servidor SSH | modelo Debian 12 |
+| Sistema | Debian 13 (ou 12), só com servidor SSH | modelo Debian 13 (ou 12) |
 
 Para sites estáticos, um LXC (*Create CT*) basta e sobe em segundos. Os passos a partir de 2.4 são os mesmos nos dois casos. Uma VM isola mais e é a escolha se você quiser rodar Docker sem ajustes extras.
 
 ### 2.3 Criar a VM e instalar o Debian
 
-1. *local → ISO Images → Download from URL*: cole o link da ISO *netinst* do Debian 12, que fica em debian.org.
+1. *local → ISO Images → Download from URL*: cole o link da ISO *netinst* do Debian 13 (ou 12), que fica em debian.org. Os passos abaixo valem para as duas versões; o servidor atual usa o Debian 13 (trixie).
 2. *Create VM*:
    - **General**: nome `web`.
    - **OS**: a ISO do Debian.
@@ -172,6 +172,12 @@ Recarregue:
 sudo systemctl reload caddy
 ```
 
+Confira se o app está sendo servido. A resposta deve começar com `HTTP/1.1 200 OK`:
+
+```bash
+curl -I http://localhost
+```
+
 Em `http://IP-da-VM` o app já funciona na rede local, ainda sem microfone (ver 2.8).
 
 ### 2.8 HTTPS e acesso de fora com o Tailscale
@@ -188,6 +194,12 @@ No painel do Tailscale, em *DNS*, ative **MagicDNS** e **HTTPS Certificates**. D
 
 ```bash
 sudo tailscale serve --bg 80
+```
+
+O comando mostra o endereço. O primeiro acesso pode levar alguns segundos enquanto o certificado é emitido. Para conferir a conexão e a publicação:
+
+```bash
+sudo tailscale status && sudo tailscale serve status
 ```
 
 O app passa a abrir em `https://web.<sua-rede>.ts.net` em qualquer aparelho conectado ao Tailscale, inclusive o celular, com o microfone funcionando.
@@ -264,10 +276,13 @@ Quando o servidor estiver estável, você pode desligar o Pages em *Settings →
 - [x] Código no ramo `main`
 - [x] GitHub Pages ativado e conferido
 - [ ] Notebook com cabo de rede e sem suspensão ao fechar a tampa
-- [ ] VM (ou LXC) `web` criada com Debian 12 e IP fixo
+- [x] VM `web` criada com Debian 13
+- [ ] IP fixo reservado no roteador para a VM
+- [ ] Espaço em disco conferido com `df -h /` (aumentar se for hospedar mais apps)
 - [ ] Usuário com sudo e SSH por chave; root e senha bloqueados no SSH
 - [ ] Caddy servindo o app em `http://IP-da-VM`
-- [ ] Tailscale com HTTPS em `https://web.<sua-rede>.ts.net`
+- [x] Tailscale instalado e VM autorizada na conta
+- [ ] MagicDNS e HTTPS Certificates ativados; `tailscale serve --bg 80` em `https://web.<sua-rede>.ts.net`
 - [ ] Atualização automática (cron) configurada
 - [ ] Backup semanal agendado no Proxmox
 - [ ] Firewall do Proxmox ativado
