@@ -14,3 +14,7 @@ Fora do Claude, o progresso fica salvo no `localStorage` do navegador. O áudio 
 ## Acesso
 
 Publicado com GitHub Pages a partir da raiz do ramo `main`: https://belker1.github.io/trilha-hsk/
+
+## Hospedagem
+
+O histórico da publicação e o roteiro para hospedar o app num servidor Proxmox estão em [docs/hospedagem.md](docs/hospedagem.md).
