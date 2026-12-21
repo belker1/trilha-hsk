@@ -196,6 +196,8 @@ No painel do Tailscale, em *DNS*, ative **MagicDNS** e **HTTPS Certificates**. D
 sudo tailscale serve --bg 80
 ```
 
+Se aparecer `Serve is not enabled on your tailnet`, abra o link que o comando mostra, habilite o recurso e espere: o comando continua sozinho e termina com `Success`.
+
 O comando mostra o endereço. O primeiro acesso pode levar alguns segundos enquanto o certificado é emitido. Para conferir a conexão e a publicação:
 
 ```bash
@@ -280,9 +282,10 @@ Quando o servidor estiver estável, você pode desligar o Pages em *Settings →
 - [ ] IP fixo reservado no roteador para a VM
 - [ ] Espaço em disco conferido com `df -h /` (aumentar se for hospedar mais apps)
 - [ ] Usuário com sudo e SSH por chave; root e senha bloqueados no SSH
-- [ ] Caddy servindo o app em `http://IP-da-VM`
+- [x] Caddy servindo o app (`curl -I http://localhost` responde `200 OK`)
 - [x] Tailscale instalado e VM autorizada na conta
-- [ ] MagicDNS e HTTPS Certificates ativados; `tailscale serve --bg 80` em `https://web.<sua-rede>.ts.net`
+- [x] `tailscale serve --bg 80` publicando o app em `https://web.<sua-rede>.ts.net`
+- [ ] App testado de outro aparelho na rede Tailscale, com o microfone funcionando
 - [ ] Atualização automática (cron) configurada
 - [ ] Backup semanal agendado no Proxmox
 - [ ] Firewall do Proxmox ativado
