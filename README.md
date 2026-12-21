@@ -1,1 +1,16 @@
-# trilha-hsk
+# Trilha HSK
+
+Aplicativo web de estudos de mandarim organizado pelos níveis da prova HSK (1 a 6).
+
+- Plano de estudos personalizado (meta, data da prova, minutos e dias por semana)
+- Flashcards com repetição espaçada
+- Exercícios de vocabulário, gramática, leitura, escrita, audição e pronúncia
+- Atividades práticas, metas diárias, lembrete e acompanhamento visual do progresso
+
+É uma página única (`index.html`), sem build. Para rodar localmente, abra o arquivo no navegador.
+
+Fora do Claude, o progresso fica salvo no `localStorage` do navegador. O áudio usa a voz em chinês do sistema, e a pronúncia usa o reconhecimento de voz do navegador (Chrome, Edge ou Safari).
+
+## Acesso
+
+Publicado com GitHub Pages a partir da raiz do ramo `main`: https://belker1.github.io/trilha-hsk/
