@@ -12,7 +12,7 @@
 --bg:light-dark(#ffffff,#151110);--ink:light-dark(#1d1613,#f4ece7);--mut:light-dark(#6b5d57,#b5a69f);
 --red:light-dark(#c42a1e,#a8231a);--redk:light-dark(#9e1f15,#7e1911);--on:#fff;
 --jade:light-dark(#0f6b57,#3fb394);--gold:light-dark(#d99a17,#f0b93a);--card:light-dark(#ffffff,#211a18);
---line:light-dark(#eadfd9,#3a302c);--soft:light-dark(#fbf3ef,#1d1715);--bad:light-dark(#c42a1e,#ff7b6e)}
+--redt:light-dark(#c42a1e,#ff8a7a);--line:light-dark(#eadfd9,#3a302c);--soft:light-dark(#fbf3ef,#1d1715);--bad:light-dark(#c42a1e,#ff7b6e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -65,8 +65,7 @@ nav a[aria-current=page]{background:#fff;color:var(--red);opacity:1}
 linear-gradient(var(--line),var(--line)) center/100% 1.5px no-repeat,linear-gradient(var(--line),var(--line)) center/1.5px 100% no-repeat}
 .tz span{font-size:clamp(70px,12vw,128px);line-height:1;position:relative;color:var(--ink)}
 .tz span{white-space:nowrap}.tz.l2 span{font-size:clamp(54px,9vw,92px)}.tz.long span{font-size:clamp(34px,5.5vw,58px)}
-.py{font-size:22px;color:var(--red);font-weight:700}
-:root[data-theme=dark] .py{color:#ff8a7a}
+.py{font-size:22px;color:var(--redt);font-weight:700}
 .rings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;text-align:center}
 .ring svg{width:100%;max-width:96px;display:block;margin:0 auto 4px}
 .ring b{display:block;font-size:15px}
@@ -101,8 +100,7 @@ linear-gradient(var(--line),var(--line)) center/100% 1.5px no-repeat,linear-grad
 .vbars i{display:block;width:100%;background:var(--red);border-radius:6px 6px 2px 2px;min-height:2px}
 .vbars em{font-style:normal;font-weight:700;font-size:12px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-.kpi b{display:block;font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1.1;color:var(--red)}
-:root[data-theme=dark] .kpi b{color:#ff8a7a}
+.kpi b{display:block;font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1.1;color:var(--redt)}
 .heat{display:grid;grid-template-rows:repeat(7,14px);grid-auto-flow:column;grid-auto-columns:14px;gap:3px}
 .heat i{border-radius:3px;background:var(--soft);border:1px solid var(--line)}
 .heat i.l1{background:#f3b9b1;border:0}.heat i.l2{background:#e2675b;border:0}.heat i.l3{background:var(--red);border:0}.heat i.l4{background:#6d140d;border:0}
@@ -133,6 +131,13 @@ linear-gradient(var(--line),var(--line)) center/100% 1.5px no-repeat,linear-grad
 .opts button.zh{font-size:26px;font-weight:500}
 .opts button.right{border-color:var(--jade);background:color-mix(in srgb,var(--jade) 16%,var(--card))}
 .opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.opts button:disabled{opacity:.6}.opts button.right:disabled,.opts button.wrong:disabled{opacity:1}
+.fullq{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--soft)}
+.fullq .row{gap:12px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.seg span{display:flex;flex-direction:column;align-items:center;padding:6px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line);min-width:52px;text-align:center}
+.seg b{font-size:22px;font-weight:500}.seg i{font-style:normal;color:var(--redt);font-size:14px;font-weight:700}.seg small{font-size:13px;color:var(--mut);max-width:11em;line-height:1.25}
+.fullq .say{background:var(--card);border:1px solid var(--line)}
 .fb{margin-top:14px;min-height:24px}
 .fb .ok{color:var(--jade);font-weight:800}.fb .no{color:var(--bad);font-weight:800}
 .passage{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:20px;line-height:1.9;margin-bottom:12px}
@@ -736,36 +741,36 @@ const VOC=`#1
 与日俱增|yǔ rì jù zēng|crescer dia após dia`;
 
 const GR=[
-{id:'g1a',lv:1,t:'Frases com 是',p:'A 是 B',ex:['我是学生。','Wǒ shì xuésheng.','Eu sou estudante.'],n:'是 liga dois substantivos. Não se usa com adjetivos: diga 我很高兴, não 我是高兴.',q:[['他___老师。',['是','很','在']],['我___高兴。',['很','是','的']]]},
-{id:'g1b',lv:1,t:'Perguntas com 吗',p:'Afirmação + 吗？',ex:['你是中国人吗？','Nǐ shì Zhōngguó rén ma?','Você é chinês?'],n:'Acrescente 吗 ao fim de uma afirmação para fazer uma pergunta de sim ou não.',q:[['你喝茶___？',['吗','呢','的']],['Qual pergunta está correta? ___',['你好吗？','你吗好？','吗你好？']]]},
-{id:'g1c',lv:1,t:'Negação com 不 e 没',p:'不 + verbo · 没(有) + verbo',ex:['我不喝咖啡。','Wǒ bù hē kāfēi.','Eu não bebo café.'],n:'不 nega hábitos, vontades, presente e futuro. 没 nega 有 e ações que não aconteceram.',q:[['我昨天___去学校。',['没','不','是']],['我___有钱。',['没','不','很']]]},
-{id:'g1d',lv:1,t:'Posse com 的',p:'A 的 B',ex:['这是我的书。','Zhè shì wǒ de shū.','Este é o meu livro.'],n:'的 liga o possuidor ao que é possuído. Com família próxima costuma cair: 我妈妈.',q:[['这是老师___电脑。',['的','了','吗']]]},
-{id:'g1e',lv:1,t:'Lugar com 在',p:'Sujeito + 在 + lugar (+ verbo)',ex:['我在家。','Wǒ zài jiā.','Estou em casa.'],n:'在 diz onde algo está; antes do verbo, diz onde a ação acontece: 我在学校学习.',q:[['妈妈___医院工作。',['在','是','有']]]},
-{id:'g1f',lv:1,t:'Ação concluída com 了',p:'Verbo + 了',ex:['我买了一本书。','Wǒ mǎi le yì běn shū.','Comprei um livro.'],n:'了 depois do verbo marca que a ação se completou.',q:[['我昨天看___一个电影。',['了','的','吗']]]},
-{id:'g1g',lv:1,t:'"E você?" com 呢',p:'Pessoa ou coisa + 呢？',ex:['我很好，你呢？','Wǒ hěn hǎo, nǐ ne?','Estou bem, e você?'],n:'呢 devolve a mesma pergunta sobre outra pessoa ou coisa.',q:[['我是老师，你___？',['呢','吗','了']]]},
-{id:'g2a',lv:2,t:'Comparação com 比',p:'A 比 B + adjetivo',ex:['今天比昨天冷。','Jīntiān bǐ zuótiān lěng.','Hoje está mais frio que ontem.'],n:'Não use 很 depois de 比: 他比我高, não 他比我很高.',q:[['哥哥___我高。',['比','很','跟']],['Qual frase está correta? ___',['他比我高。','他比我很高。','他高比我。']]]},
-{id:'g2b',lv:2,t:'Experiência com 过',p:'Verbo + 过',ex:['我去过北京。','Wǒ qùguo Běijīng.','Já fui a Pequim.'],n:'过 indica algo vivido ao menos uma vez. Negação: 没 + verbo + 过.',q:[['你吃___中国菜吗？',['过','了','着']],['我没去___中国。',['过','了','的']]]},
-{id:'g2c',lv:2,t:'Grau com 得',p:'Verbo + 得 + avaliação',ex:['他跑得很快。','Tā pǎo de hěn kuài.','Ele corre muito rápido.'],n:'得 liga o verbo à avaliação de como a ação é feita.',q:[['她唱歌唱___很好。',['得','的','了']]]},
-{id:'g2d',lv:2,t:'Ação em curso: 正在…呢',p:'正在 + verbo (+ 呢)',ex:['我正在吃饭呢。','Wǒ zhèngzài chī fàn ne.','Estou comendo agora.'],n:'正在 mostra que a ação acontece neste momento.',q:[['他___看书呢。',['正在','已经','过']]]},
-{id:'g2e',lv:2,t:'Causa: 因为…所以',p:'因为 A，所以 B',ex:['因为下雨，所以我不去。','Yīnwèi xià yǔ, suǒyǐ wǒ bú qù.','Como está chovendo, não vou.'],n:'Em chinês os dois conectores costumam aparecer juntos.',q:[['因为他生病了，___他没来。',['所以','但是','虽然']]]},
-{id:'g2f',lv:2,t:'Prestes a: 要…了',p:'要 + verbo + 了',ex:['火车要开了。','Huǒchē yào kāi le.','O trem vai partir.'],n:'Indica que algo está para acontecer.',q:[['快走，电影___开始了！',['要','过','在']]]},
-{id:'g3a',lv:3,t:'Construção com 把',p:'Sujeito 把 objeto + verbo + resultado',ex:['请把门关上。','Qǐng bǎ mén guānshang.','Por favor, feche a porta.'],n:'把 traz o objeto para antes do verbo e destaca o que aconteceu com ele.',q:[['我___作业做完了。',['把','被','比']]]},
-{id:'g3b',lv:3,t:'Passiva com 被',p:'Objeto 被 (agente) + verbo',ex:['我的手机被弟弟拿走了。','Wǒ de shǒujī bèi dìdi názǒu le.','Meu celular foi levado pelo meu irmão.'],n:'被 marca a voz passiva, muitas vezes para algo indesejado.',q:[['蛋糕___孩子吃了。',['被','把','给']]]},
-{id:'g3c',lv:3,t:'Cada vez mais: 越来越',p:'越来越 + adjetivo',ex:['天气越来越冷了。','Tiānqì yuèláiyuè lěng le.','O tempo está cada vez mais frio.'],n:'Descreve uma mudança gradual.',q:[['他的汉语___好了。',['越来越','比较','非常']]]},
-{id:'g3d',lv:3,t:'Além de: 除了…以外',p:'除了 A 以外，还 / 都 B',ex:['除了汉语以外，我还学英语。','Chúle Hànyǔ yǐwài, wǒ hái xué Yīngyǔ.','Além de chinês, também estudo inglês.'],n:'Com 还 soma; com 都 exclui.',q:[['___他以外，我们都去了。',['除了','如果','因为']]]},
-{id:'g3e',lv:3,t:'Condição: 如果…就',p:'如果 A，就 B',ex:['如果明天下雨，我就不去了。','Rúguǒ míngtiān xià yǔ, wǒ jiù bú qù le.','Se chover amanhã, não vou.'],n:'就 vem antes do verbo da segunda oração.',q:[['如果你累了，___休息吧。',['就','才','也']]]},
-{id:'g3f',lv:3,t:'Ao mesmo tempo: 一边…一边',p:'一边 V1，一边 V2',ex:['他一边吃饭一边看电视。','Tā yìbiān chī fàn yìbiān kàn diànshì.','Ele come enquanto vê TV.'],n:'Duas ações simultâneas do mesmo sujeito.',q:[['她一边唱歌，___跳舞。',['一边','一起','一样']]]},
-{id:'g4a',lv:4,t:'Não só… como: 不仅…而且',p:'不仅 A，而且 B',ex:['他不仅会说汉语，而且会写汉字。','Tā bùjǐn huì shuō Hànyǔ, érqiě huì xiě Hànzì.','Ele não só fala chinês, como escreve caracteres.'],n:'Acrescenta uma segunda informação, mais forte.',q:[['这家饭店不仅便宜，___很好吃。',['而且','但是','所以']]]},
-{id:'g4b',lv:4,t:'Mesmo que: 即使…也',p:'即使 A，也 B',ex:['即使很累，他也坚持锻炼。','Jíshǐ hěn lèi, tā yě jiānchí duànliàn.','Mesmo cansado, ele continua se exercitando.'],n:'Concessão hipotética.',q:[['即使下雨，我___要去。',['也','就','才']]]},
-{id:'g4c',lv:4,t:'Já que: 既然…就',p:'既然 A，就 B',ex:['既然你来了，就一起吃饭吧。','Jìrán nǐ lái le, jiù yìqǐ chī fàn ba.','Já que você veio, vamos comer juntos.'],n:'Parte de um fato já aceito.',q:[['___你不舒服，就回家休息吧。',['既然','虽然','即使']]]},
-{id:'g4d',lv:4,t:'Até mesmo: 连…都',p:'连 X 都 / 也 + verbo',ex:['他忙得连饭都没吃。','Tā máng de lián fàn dōu méi chī.','Estava tão ocupado que nem comeu.'],n:'Enfatiza um caso extremo.',q:[['这个字太难了，连老师___不认识。',['都','就','才']]]},
-{id:'g4e',lv:4,t:'Pergunta retórica: 难道',p:'难道 … 吗？',ex:['难道你不知道吗？','Nándào nǐ bù zhīdào ma?','Será que você não sabe?'],n:'Expressa surpresa ou reforça o óbvio.',q:[['___你忘了今天是我的生日吗？',['难道','已经','终于']]]},
-{id:'g5a',lv:5,t:'Que dirá: 何况',p:'A 都…，何况 B',ex:['大人都搬不动，何况孩子呢？','Dàrén dōu bān bu dòng, hékuàng háizi ne?','Nem adultos conseguem carregar, que dirá crianças.'],n:'Argumento do maior para o menor.',q:[['这个问题老师都不会，___我们呢？',['何况','而且','否则']]]},
-{id:'g5b',lv:5,t:'Tomar como: 以…为…',p:'以 A 为 B',ex:['我们以学生为中心。','Wǒmen yǐ xuésheng wéi zhōngxīn.','Colocamos o aluno no centro.'],n:'Registro formal, comum em textos escritos.',q:[['公司___质量为第一。',['以','把','被']]]},
-{id:'g5c',lv:5,t:'Em vez de: 与其…不如',p:'与其 A，不如 B',ex:['与其等车，不如走路去。','Yǔqí děng chē, bùrú zǒulù qù.','Em vez de esperar o ônibus, melhor ir a pé.'],n:'Compara duas opções e prefere a segunda.',q:[['与其在家睡觉，___出去运动。',['不如','不但','不仅']]]},
-{id:'g6a',lv:6,t:'É verdade, mas: 固然…但',p:'固然 A，但 B',ex:['钱固然重要，但健康更重要。','Qián gùrán zhòngyào, dàn jiànkāng gèng zhòngyào.','Dinheiro é importante, mas saúde é mais.'],n:'Reconhece um ponto antes de contrapor.',q:[['这个方法___好，但成本太高。',['固然','既然','居然']]]},
-{id:'g6b',lv:6,t:'Não chega a: 不至于',p:'不至于 + verbo / adjetivo',ex:['他不至于连这个都不懂。','Tā bú zhìyú lián zhège dōu bù dǒng.','Não é possível que ele não entenda nem isso.'],n:'Nega que algo chegue a um extremo.',q:[['问题虽然多，但还___失败。',['不至于','不得不','不在乎']]]},
-{id:'g6c',lv:6,t:'Uma vez que: 一旦…就',p:'一旦 A，就 B',ex:['一旦决定了，就不要放弃。','Yídàn juédìng le, jiù búyào fàngqì.','Uma vez decidido, não desista.'],n:'Condição que, ao ocorrer, traz a consequência.',q:[['___发现问题，就要马上解决。',['一旦','一直','一共']]]}
+{id:'g1a',lv:1,t:'Frases com 是',p:'A 是 B',ex:['我是学生。','Wǒ shì xuésheng.','Eu sou estudante.'],n:'是 liga dois substantivos. Não se usa com adjetivos: diga 我很高兴, não 我是高兴.',q:[['他___老师。',['是','很','在'],'Tā shì lǎoshī.','Ele é professor.'],['我___高兴。',['很','是','的'],'Wǒ hěn gāoxìng.','Estou muito feliz.']]},
+{id:'g1b',lv:1,t:'Perguntas com 吗',p:'Afirmação + 吗？',ex:['你是中国人吗？','Nǐ shì Zhōngguó rén ma?','Você é chinês?'],n:'Acrescente 吗 ao fim de uma afirmação para fazer uma pergunta de sim ou não.',q:[['你喝茶___？',['吗','呢','的'],'Nǐ hē chá ma?','Você bebe chá?'],['Qual pergunta está correta? ___',['你好吗？','你吗好？','吗你好？'],'Nǐ hǎo ma?','Tudo bem com você?']]},
+{id:'g1c',lv:1,t:'Negação com 不 e 没',p:'不 + verbo · 没(有) + verbo',ex:['我不喝咖啡。','Wǒ bù hē kāfēi.','Eu não bebo café.'],n:'不 nega hábitos, vontades, presente e futuro. 没 nega 有 e ações que não aconteceram.',q:[['我昨天___去学校。',['没','不','是'],'Wǒ zuótiān méi qù xuéxiào.','Ontem eu não fui à escola.'],['我___有钱。',['没','不','很'],'Wǒ méiyǒu qián.','Eu não tenho dinheiro.']]},
+{id:'g1d',lv:1,t:'Posse com 的',p:'A 的 B',ex:['这是我的书。','Zhè shì wǒ de shū.','Este é o meu livro.'],n:'的 liga o possuidor ao que é possuído. Com família próxima costuma cair: 我妈妈.',q:[['这是老师___电脑。',['的','了','吗'],'Zhè shì lǎoshī de diànnǎo.','Este é o computador do professor.']]},
+{id:'g1e',lv:1,t:'Lugar com 在',p:'Sujeito + 在 + lugar (+ verbo)',ex:['我在家。','Wǒ zài jiā.','Estou em casa.'],n:'在 diz onde algo está; antes do verbo, diz onde a ação acontece: 我在学校学习.',q:[['妈妈___医院工作。',['在','是','有'],'Māma zài yīyuàn gōngzuò.','A mamãe trabalha no hospital.']]},
+{id:'g1f',lv:1,t:'Ação concluída com 了',p:'Verbo + 了',ex:['我买了一本书。','Wǒ mǎi le yì běn shū.','Comprei um livro.'],n:'了 depois do verbo marca que a ação se completou.',q:[['我昨天看___一个电影。',['了','的','吗'],'Wǒ zuótiān kàn le yí ge diànyǐng.','Ontem eu vi um filme.']]},
+{id:'g1g',lv:1,t:'"E você?" com 呢',p:'Pessoa ou coisa + 呢？',ex:['我很好，你呢？','Wǒ hěn hǎo, nǐ ne?','Estou bem, e você?'],n:'呢 devolve a mesma pergunta sobre outra pessoa ou coisa.',q:[['我是老师，你___？',['呢','吗','了'],'Wǒ shì lǎoshī, nǐ ne?','Eu sou professor, e você?']]},
+{id:'g2a',lv:2,t:'Comparação com 比',p:'A 比 B + adjetivo',ex:['今天比昨天冷。','Jīntiān bǐ zuótiān lěng.','Hoje está mais frio que ontem.'],n:'Não use 很 depois de 比: 他比我高, não 他比我很高.',q:[['哥哥___我高。',['比','很','跟'],'Gēge bǐ wǒ gāo.','Meu irmão mais velho é mais alto que eu.'],['Qual frase está correta? ___',['他比我高。','他比我很高。','他高比我。'],'Tā bǐ wǒ gāo.','Ele é mais alto que eu.']]},
+{id:'g2b',lv:2,t:'Experiência com 过',p:'Verbo + 过',ex:['我去过北京。','Wǒ qùguo Běijīng.','Já fui a Pequim.'],n:'过 indica algo vivido ao menos uma vez. Negação: 没 + verbo + 过.',q:[['你吃___中国菜吗？',['过','了','着'],'Nǐ chīguo Zhōngguó cài ma?','Você já comeu comida chinesa?'],['我没去___中国。',['过','了','的'],'Wǒ méi qùguo Zhōngguó.','Eu nunca fui à China.']]},
+{id:'g2c',lv:2,t:'Grau com 得',p:'Verbo + 得 + avaliação',ex:['他跑得很快。','Tā pǎo de hěn kuài.','Ele corre muito rápido.'],n:'得 liga o verbo à avaliação de como a ação é feita.',q:[['她唱歌唱___很好。',['得','的','了'],'Tā chànggē chàng de hěn hǎo.','Ela canta muito bem.']]},
+{id:'g2d',lv:2,t:'Ação em curso: 正在…呢',p:'正在 + verbo (+ 呢)',ex:['我正在吃饭呢。','Wǒ zhèngzài chī fàn ne.','Estou comendo agora.'],n:'正在 mostra que a ação acontece neste momento.',q:[['他___看书呢。',['正在','已经','过'],'Tā zhèngzài kàn shū ne.','Ele está lendo agora.']]},
+{id:'g2e',lv:2,t:'Causa: 因为…所以',p:'因为 A，所以 B',ex:['因为下雨，所以我不去。','Yīnwèi xià yǔ, suǒyǐ wǒ bú qù.','Como está chovendo, não vou.'],n:'Em chinês os dois conectores costumam aparecer juntos.',q:[['因为他生病了，___他没来。',['所以','但是','虽然'],'Yīnwèi tā shēngbìng le, suǒyǐ tā méi lái.','Como ele ficou doente, não veio.']]},
+{id:'g2f',lv:2,t:'Prestes a: 要…了',p:'要 + verbo + 了',ex:['火车要开了。','Huǒchē yào kāi le.','O trem vai partir.'],n:'Indica que algo está para acontecer.',q:[['快走，电影___开始了！',['要','过','在'],'Kuài zǒu, diànyǐng yào kāishǐ le!','Rápido, o filme vai começar!']]},
+{id:'g3a',lv:3,t:'Construção com 把',p:'Sujeito 把 objeto + verbo + resultado',ex:['请把门关上。','Qǐng bǎ mén guānshang.','Por favor, feche a porta.'],n:'把 traz o objeto para antes do verbo e destaca o que aconteceu com ele.',q:[['我___作业做完了。',['把','被','比'],'Wǒ bǎ zuòyè zuòwán le.','Eu terminei a lição de casa.']]},
+{id:'g3b',lv:3,t:'Passiva com 被',p:'Objeto 被 (agente) + verbo',ex:['我的手机被弟弟拿走了。','Wǒ de shǒujī bèi dìdi názǒu le.','Meu celular foi levado pelo meu irmão.'],n:'被 marca a voz passiva, muitas vezes para algo indesejado.',q:[['蛋糕___孩子吃了。',['被','把','给'],'Dàngāo bèi háizi chī le.','O bolo foi comido pela criança.']]},
+{id:'g3c',lv:3,t:'Cada vez mais: 越来越',p:'越来越 + adjetivo',ex:['天气越来越冷了。','Tiānqì yuèláiyuè lěng le.','O tempo está cada vez mais frio.'],n:'Descreve uma mudança gradual.',q:[['他的汉语___好了。',['越来越','比较','非常'],'Tā de Hànyǔ yuèláiyuè hǎo le.','O chinês dele está cada vez melhor.']]},
+{id:'g3d',lv:3,t:'Além de: 除了…以外',p:'除了 A 以外，还 / 都 B',ex:['除了汉语以外，我还学英语。','Chúle Hànyǔ yǐwài, wǒ hái xué Yīngyǔ.','Além de chinês, também estudo inglês.'],n:'Com 还 soma; com 都 exclui.',q:[['___他以外，我们都去了。',['除了','如果','因为'],'Chúle tā yǐwài, wǒmen dōu qù le.','Exceto ele, todos nós fomos.']]},
+{id:'g3e',lv:3,t:'Condição: 如果…就',p:'如果 A，就 B',ex:['如果明天下雨，我就不去了。','Rúguǒ míngtiān xià yǔ, wǒ jiù bú qù le.','Se chover amanhã, não vou.'],n:'就 vem antes do verbo da segunda oração.',q:[['如果你累了，___休息吧。',['就','才','也'],'Rúguǒ nǐ lèi le, jiù xiūxi ba.','Se você estiver cansado, descanse.']]},
+{id:'g3f',lv:3,t:'Ao mesmo tempo: 一边…一边',p:'一边 V1，一边 V2',ex:['他一边吃饭一边看电视。','Tā yìbiān chī fàn yìbiān kàn diànshì.','Ele come enquanto vê TV.'],n:'Duas ações simultâneas do mesmo sujeito.',q:[['她一边唱歌，___跳舞。',['一边','一起','一样'],'Tā yìbiān chànggē, yìbiān tiàowǔ.','Ela canta enquanto dança.']]},
+{id:'g4a',lv:4,t:'Não só… como: 不仅…而且',p:'不仅 A，而且 B',ex:['他不仅会说汉语，而且会写汉字。','Tā bùjǐn huì shuō Hànyǔ, érqiě huì xiě Hànzì.','Ele não só fala chinês, como escreve caracteres.'],n:'Acrescenta uma segunda informação, mais forte.',q:[['这家饭店不仅便宜，___很好吃。',['而且','但是','所以'],'Zhè jiā fàndiàn bùjǐn piányi, érqiě hěn hǎochī.','Este restaurante não só é barato, como é muito gostoso.']]},
+{id:'g4b',lv:4,t:'Mesmo que: 即使…也',p:'即使 A，也 B',ex:['即使很累，他也坚持锻炼。','Jíshǐ hěn lèi, tā yě jiānchí duànliàn.','Mesmo cansado, ele continua se exercitando.'],n:'Concessão hipotética.',q:[['即使下雨，我___要去。',['也','就','才'],'Jíshǐ xià yǔ, wǒ yě yào qù.','Mesmo que chova, eu vou.']]},
+{id:'g4c',lv:4,t:'Já que: 既然…就',p:'既然 A，就 B',ex:['既然你来了，就一起吃饭吧。','Jìrán nǐ lái le, jiù yìqǐ chī fàn ba.','Já que você veio, vamos comer juntos.'],n:'Parte de um fato já aceito.',q:[['___你不舒服，就回家休息吧。',['既然','虽然','即使'],'Jìrán nǐ bù shūfu, jiù huí jiā xiūxi ba.','Já que você não está bem, vá para casa descansar.']]},
+{id:'g4d',lv:4,t:'Até mesmo: 连…都',p:'连 X 都 / 也 + verbo',ex:['他忙得连饭都没吃。','Tā máng de lián fàn dōu méi chī.','Estava tão ocupado que nem comeu.'],n:'Enfatiza um caso extremo.',q:[['这个字太难了，连老师___不认识。',['都','就','才'],'Zhège zì tài nán le, lián lǎoshī dōu bú rènshi.','Este caractere é tão difícil que nem o professor o conhece.']]},
+{id:'g4e',lv:4,t:'Pergunta retórica: 难道',p:'难道 … 吗？',ex:['难道你不知道吗？','Nándào nǐ bù zhīdào ma?','Será que você não sabe?'],n:'Expressa surpresa ou reforça o óbvio.',q:[['___你忘了今天是我的生日吗？',['难道','已经','终于'],'Nándào nǐ wàng le jīntiān shì wǒ de shēngrì ma?','Será que você esqueceu que hoje é meu aniversário?']]},
+{id:'g5a',lv:5,t:'Que dirá: 何况',p:'A 都…，何况 B',ex:['大人都搬不动，何况孩子呢？','Dàrén dōu bān bu dòng, hékuàng háizi ne?','Nem adultos conseguem carregar, que dirá crianças.'],n:'Argumento do maior para o menor.',q:[['这个问题老师都不会，___我们呢？',['何况','而且','否则'],'Zhège wèntí lǎoshī dōu bú huì, hékuàng wǒmen ne?','Nem o professor sabe esta questão, que dirá nós.']]},
+{id:'g5b',lv:5,t:'Tomar como: 以…为…',p:'以 A 为 B',ex:['我们以学生为中心。','Wǒmen yǐ xuésheng wéi zhōngxīn.','Colocamos o aluno no centro.'],n:'Registro formal, comum em textos escritos.',q:[['公司___质量为第一。',['以','把','被'],'Gōngsī yǐ zhìliàng wéi dì-yī.','A empresa coloca a qualidade em primeiro lugar.']]},
+{id:'g5c',lv:5,t:'Em vez de: 与其…不如',p:'与其 A，不如 B',ex:['与其等车，不如走路去。','Yǔqí děng chē, bùrú zǒulù qù.','Em vez de esperar o ônibus, melhor ir a pé.'],n:'Compara duas opções e prefere a segunda.',q:[['与其在家睡觉，___出去运动。',['不如','不但','不仅'],'Yǔqí zài jiā shuìjiào, bùrú chūqù yùndòng.','Em vez de dormir em casa, é melhor sair para se exercitar.']]},
+{id:'g6a',lv:6,t:'É verdade, mas: 固然…但',p:'固然 A，但 B',ex:['钱固然重要，但健康更重要。','Qián gùrán zhòngyào, dàn jiànkāng gèng zhòngyào.','Dinheiro é importante, mas saúde é mais.'],n:'Reconhece um ponto antes de contrapor.',q:[['这个方法___好，但成本太高。',['固然','既然','居然'],'Zhège fāngfǎ gùrán hǎo, dàn chéngběn tài gāo.','Este método é bom, sem dúvida, mas o custo é alto demais.']]},
+{id:'g6b',lv:6,t:'Não chega a: 不至于',p:'不至于 + verbo / adjetivo',ex:['他不至于连这个都不懂。','Tā bú zhìyú lián zhège dōu bù dǒng.','Não é possível que ele não entenda nem isso.'],n:'Nega que algo chegue a um extremo.',q:[['问题虽然多，但还___失败。',['不至于','不得不','不在乎'],'Wèntí suīrán duō, dàn hái bú zhìyú shībài.','Embora haja muitos problemas, não chega a ser um fracasso.']]},
+{id:'g6c',lv:6,t:'Uma vez que: 一旦…就',p:'一旦 A，就 B',ex:['一旦决定了，就不要放弃。','Yídàn juédìng le, jiù búyào fàngqì.','Uma vez decidido, não desista.'],n:'Condição que, ao ocorrer, traz a consequência.',q:[['___发现问题，就要马上解决。',['一旦','一直','一共'],'Yídàn fāxiàn wèntí, jiù yào mǎshàng jiějué.','Assim que encontrar um problema, resolva-o logo.']]}
 ];
 
 const SEN=[
@@ -1057,8 +1062,16 @@ function qVoc(lv){const w=pick(pool(lv)),t=rnd(3),d=dis(w,3,t?'h':'m');
  if(t===0)return{type:'mc',pr:`<div class=hz>${esc(w.h)}</div><p>O que significa?</p>`,au:w.h,...opt([w,...d].map(x=>x.m),w.m),info:w};
  if(t===1)return{type:'mc',zh:1,pr:`<h2>${esc(w.m)}</h2><p>Qual é o caractere?</p>`,...opt([w,...d].map(x=>x.h),w.h),info:w};
  return{type:'mc',zh:1,pr:`<div class=py style="font-size:40px">${esc(w.p)}</div><p>Qual caractere tem essa pronúncia?</p>`,...opt([w,...d].map(x=>x.h),w.h),info:w}}
+const GL={'没':'méi|não (no passado)','唱':'chàng|cantar','难':'nán|difícil','忘':'wàng|esquecer','质量':'zhìliàng|qualidade','成本':'chéngběn|custo','失败':'shībài|fracasso, fracassar','马上':'mǎshàng|imediatamente','不至于':'bú zhìyú|não chegar a','固然':'gùrán|sem dúvida, é verdade que','一旦':'yídàn|uma vez que, assim que','与其':'yǔqí|em vez de','不如':'bùrú|é melhor','何况':'hékuàng|que dirá','以':'yǐ|tomar, usar','为':'wéi|como, por','而且':'érqiě|além disso','不仅':'bùjǐn|não só','即使':'jíshǐ|mesmo que','既然':'jìrán|já que','连':'lián|até mesmo','一边':'yìbiān|ao mesmo tempo que','越来越':'yuèláiyuè|cada vez mais','以外':'yǐwài|além de, exceto','做完':'zuòwán|terminar de fazer','回家':'huí jiā|voltar para casa','出去':'chūqù|sair','但':'dàn|mas','但是':'dànshì|mas','这个':'zhège|este, esta','一个':'yí ge|um, uma','中国菜':'Zhōngguó cài|comida chinesa','我的':'wǒ de|meu, minha','他的':'tā de|dele','看书':'kàn shū|ler (livro)'};
+const look=w=>{if(GL[w]){const[p,m]=GL[w].split('|');return{h:w,p,m}}return WI[w]||null};
+function seg(zh){const out=[];let i=0;while(i<zh.length){let hit=null;for(let n=Math.min(4,zh.length-i);n>0;n--){const w=zh.substr(i,n),r=look(w);if(r){hit=r;break}}
+ if(hit){out.push(hit);i+=hit.h.length}else{const c=zh[i];if(/[\u4e00-\u9fff]/.test(c))out.push({h:c,p:'',m:''});i++}}return out}
+const segHtml=zh=>`<div class=seg>${seg(zh).map(w=>`<span><b class=zh>${esc(w.h)}</b><i>${esc(w.p)}</i><small>${esc(w.m)}</small></span>`).join('')}</div>`;
 function qGra(lv){const g=pick(GR.filter(x=>x.lv===lv).length?GR.filter(x=>x.lv===lv):GR.filter(x=>x.lv<=lv)),q=pick(g.q);
- return{type:'mc',zh:1,pr:`<p class="sm mut">${esc(g.t)} · ${esc(g.p)}</p><div class=zh style="font-size:30px">${esc(q[0])}</div><p>Complete a frase.</p>`,...opt(q[1],q[1][0]),exp:`${g.n} Ex.: <span class=zh>${g.ex[0]}</span> ${g.ex[1]} · ${g.ex[2]}`}}
+ const full=q[0].includes('___')&&!/^Qual/.test(q[0])?q[0].replace('___',q[1][0]):q[1][0];
+ return{type:'mc',zh:1,pr:`<p class="sm mut">${esc(g.t)} · ${esc(g.p)}</p><div class=zh style="font-size:30px">${esc(q[0])}</div><p>Complete a frase.</p>`,...opt(q[1],q[1][0]),
+  full:`<div class=fullq><div class=row><span class=zh style="font-size:28px">${esc(full)}</span><button class=say data-say="${esc(full)}">Ouvir</button></div><div class=py style="font-size:18px">${esc(q[2]||'')}</div><div>${esc(q[3]||'')}</div>${segHtml(full)}</div>`,
+  exp:`<b>${esc(g.t)}.</b> ${esc(g.n)}<br>Outro exemplo: <span class=zh>${esc(g.ex[0])}</span> ${esc(g.ex[1])} · ${esc(g.ex[2])}`}}
 function sents(lv){const s=SEN.filter(x=>x[0]===lv);return s.length?s:SEN.filter(x=>x[0]<=lv)}
 function qEsc(lv){const t=rnd(3);
  if(t===0){const s=pick(sents(lv));return{type:'order',parts:s[1].split(' '),pr:`<h3>${esc(s[3])}</h3><p>Monte a frase em chinês tocando nas palavras na ordem certa.</p>`,ans:s[1].replace(/ /g,''),au:s[1].replace(/ /g,''),exp:s[2]}}
@@ -1133,8 +1146,9 @@ function done(ok,extra){if(P.ans)return;P.ans=true;record(ok);const q=P.qs[P.i];
  let t=`<span class=${ok?'ok':'no'}>${ok?'Correto!':'Não foi dessa vez.'}</span>`;
  if(extra)t+=' '+extra;
  if(q.info&&q.type==='mc')t+=` <span class=zh style="font-size:20px">${esc(q.info.h)}</span> ${esc(q.info.p)} · ${esc(q.info.m)}`;
+ if(q.full)t+=q.full;
  if(q.exp)t+=`<p class=sm style="margin-top:6px">${q.exp}</p>`;
- $('#fb').innerHTML=t;$('#nx').innerHTML=`<button class=pri id=next style="margin-top:12px">${P.i+1<P.qs.length?'Continuar':'Ver resultado'}</button>`;$('#next').focus();
+ $('#fb').innerHTML=t;for(const b of $('#fb').querySelectorAll('[data-say]'))b.onclick=()=>say(b.dataset.say);$('#nx').innerHTML=`<button class=pri id=next style="margin-top:12px">${P.i+1<P.qs.length?'Continuar':'Ver resultado'}</button>`;$('#next').focus();
  $('#next').onclick=()=>{P.i++;if(P.i<P.qs.length)qView();else vPraticar()}}
 function pad(q){const cv=$('#cv'),x=cv.getContext('2d');const sz=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;x.scale(d,d);x.lineCap='round';x.lineJoin='round';x.lineWidth=Math.max(6,r.width/28);x.strokeStyle=getComputedStyle(app).color};sz();
  let on=false;const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
