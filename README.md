@@ -18,3 +18,7 @@ Publicado com GitHub Pages a partir da raiz do ramo `main`: https://belker1.gith
 ## Hospedagem
 
 O histórico da publicação e o roteiro para hospedar o app num servidor Proxmox estão em [docs/hospedagem.md](docs/hospedagem.md).
+
+## Bibliotecas incluídas
+
+- `vendor/pinyin-pro.js`: [pinyin-pro](https://github.com/zh-lx/pinyin-pro) 3.29.5, licença MIT (`vendor/pinyin-pro.LICENSE`). É carregada só na prática de pronúncia, para descobrir o pinyin de qualquer caractere reconhecido.

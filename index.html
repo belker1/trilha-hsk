@@ -132,6 +132,12 @@ linear-gradient(var(--line),var(--line)) center/100% 1.5px no-repeat,linear-grad
 .opts button.right{border-color:var(--jade);background:color-mix(in srgb,var(--jade) 16%,var(--card))}
 .opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
 .opts button:disabled{opacity:.6}.opts button.right:disabled,.opts button.wrong:disabled{opacity:1}
+.mst{margin-top:12px;min-height:26px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--mut);display:inline-block;flex:none}.dot.on{background:var(--bad)}
+@media(prefers-reduced-motion:no-preference){.dot.on{animation:pulse 1s ease-in-out infinite}}@keyframes pulse{50%{transform:scale(1.5);opacity:.5}}
+button.rec{background:var(--ink);color:var(--bg)}
+.okt{color:var(--jade);font-weight:800}.not{color:var(--bad);font-weight:800}
+.seg.pro span.ok{border-color:var(--jade)}.seg.pro span.tone{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--card))}.seg.pro span.sub{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}.seg.pro span.miss{border-style:dashed;opacity:.75}
 .fullq{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--soft)}
 .fullq .row{gap:12px}
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -1119,7 +1125,9 @@ function qView(){const q=P.qs[P.i];P.ans=false;
  if(q.type==='order')h+=`<div class="tiles zh" id=built aria-label="Sua frase"></div><div class="tiles" id=bank>${shuf(q.parts.map((p,i)=>({p,i}))).map(x=>`<button class=zh data-t=${x.i}>${esc(x.p)}</button>`).join('')}</div><div class=row style="margin-top:10px"><button class=ghost id=clr>Limpar</button><button class=pri id=chk>Verificar</button></div>`;
  if(q.type==='pin')h+=`<form id=pf class=row style="margin-top:12px"><input id=pin autocomplete=off autocapitalize=off spellcheck=false style="flex:1 1 200px" aria-label="Pinyin"><button class=pri>Verificar</button></form>`;
  if(q.type==='draw')h+=`<div class=pad id=pad><div class="ghost hz" id=gh hidden>${esc(q.w.h)}</div><canvas id=cv></canvas></div><div class=row><button class=ghost id=guide>Mostrar guia</button><button class=ghost id=cclr>Apagar</button><button class=pri id=cmp>Comparar</button></div>`;
- if(q.type==='speak')h+=`<div class=row style="margin-top:12px"><button class=say id=qau2>Ouvir modelo</button>${SR?'<button class=pri id=mic>Falar agora</button>':''}<button class=ghost id=self>${SR?'Avaliar eu mesmo':'Já repeti em voz alta'}</button></div>`;
+ if(q.type==='speak')h+=`${[...q.zh].filter(isHan).length===1?'<p class="sm mut">Palavra de uma sílaba: diga duas ou três vezes, com uma pausa curta entre elas. Caracteres com o mesmo som contam como acerto.</p>':''}
+ <div class=row style="margin-top:12px">${SR?'<button class=pri id=mic>Falar agora</button>':''}<button class=say id=qau2>Ouvir modelo</button><button class=ghost id=self>${SR?'Avaliar eu mesmo':'Já repeti em voz alta'}</button><button class=ghost id=fin hidden>Próxima questão</button></div>
+ <div id=mst class=mst role=status aria-live=polite></div><div id=tries></div>`;
  h+=`<div class=fb id=fb aria-live=polite></div><div id=nx></div></div></section>`;
  app.innerHTML=h;
  const au=q.au||q.zh;if(q.au&&(q.hide||P.k==='aud'))setTimeout(()=>say(q.au),250);
@@ -1134,15 +1142,74 @@ function qView(){const q=P.qs[P.i];P.ans=false;
   $('#chk').onclick=()=>{if(P.ans||!built.length)return;const s=built.map(i=>q.parts[i]).join('');done(s===q.ans,s===q.ans?'':`Você montou: <span class=zh style="font-size:22px">${esc(s)}</span>`);say(q.ans)}}
  if(q.type==='pin'){$('#pin').focus();$('#pf').onsubmit=e=>{e.preventDefault();if(P.ans)return;const ok=pyKey($('#pin').value)===pyKey(q.ans);done(ok,`Resposta: <b>${esc(q.ans)}</b> · ${esc(q.info.m)}`);say(q.info.h)}}
  if(q.type==='draw')pad(q);
- if(q.type==='speak'){const self=()=>{$('#fb').innerHTML=`<p>Como foi sua pronúncia?</p><div class=row><button class=pri id=sy>Saiu bem</button><button class=ghost id=sn>Preciso treinar</button></div>`;$('#sy').onclick=()=>done(true);$('#sn').onclick=()=>done(false)};
-  $('#self').onclick=()=>{say(q.zh,.75);self()};
-  $('#mic')&&($('#mic').onclick=()=>{if(P.ans)return;const r=new SR();r.lang='zh-CN';r.maxAlternatives=3;let got=false;$('#fb').textContent='Ouvindo… fale agora.';
-   r.onresult=e=>{got=true;const alts=[...e.results[0]].map(a=>a.transcript);const tgt=q.zh.replace(/[，。？！、\s]/g,'');const sc=Math.max(...alts.map(a=>lcs(a.replace(/[，。？！、\s]/g,''),tgt)/tgt.length));
-    done(sc>=.8,`Ouvi: <span class=zh style="font-size:22px">${esc(alts[0])}</span> · ${Math.round(sc*100)}% de correspondência${sc<.8?'. Ouça o modelo e tente de novo na próxima.':''}`)};
-   r.onerror=e=>{$('#fb').textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'Microfone indisponível aqui. Use a autoavaliação.':'Não consegui ouvir. Tente de novo ou avalie você mesmo.'};
-   r.onend=()=>{if(!got&&!P.ans&&!/indispon|ouvir/i.test($('#fb').textContent))$('#fb').textContent='Nada captado. Tente de novo.'};
-   try{r.start()}catch(e){$('#fb').textContent='Microfone indisponível aqui. Use a autoavaliação.'}})}
+ if(q.type==='speak')speakUI(q);
 }
+/* ---------- pronúncia ---------- */
+const isHan=c=>/[\u4e00-\u9fff]/.test(c);
+const SYL=/(?:er(?![aeiouvn])|(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(?:(?:iong|iang|uang|ueng|ong|ang|eng|ing|ian|uan|van|an|en|in|un|vn)(?![aeiouv])|iao|uai|ai|ao|ei|ia|ie|iu|ou|ua|uo|ui|ve|ue|a|e|i|o|u|v))(?:r(?![aeiouv]))?/y;
+function sylls(py){const out=[];let b='',o=[],t=[];
+ const flush=()=>{let i=0;while(i<b.length){SYL.lastIndex=i;const m=SYL.exec(b);const e=m&&m[0].length?i+m[0].length:i+1;out.push({b:b.slice(i,e),o:o.slice(i,e).join(''),t:Math.max(0,...t.slice(i,e))});i=e}b='';o=[];t=[]};
+ for(const c of String(py).normalize('NFC')){const d=c.normalize('NFD'),l=d[0].toLowerCase();
+  if(/[a-z]/.test(l)){b+=l==='u'&&d.includes('\u0308')?'v':l;o.push(c);let k=0;for(const x of d)if(TM[x])k=TM[x];t.push(k)}else flush()}
+ flush();return out}
+let PPp=null;const loadPP=()=>PPp||(PPp=new Promise(res=>{if(window.pinyinPro)return res(true);const e=document.createElement('script');e.src='vendor/pinyin-pro.js';e.onload=()=>res(true);e.onerror=()=>res(false);document.head.append(e)}));
+function fillPy(txt){const X=window.pinyinPro;if(!X)return;const cs=[...txt];let arr;try{arr=X.pinyin(txt,{type:'array'})}catch(e){return}if(arr.length!==cs.length)return;cs.forEach((c,i)=>{if(isHan(c)&&!CP[c]){const y=sylls(arr[i])[0];if(y)CP[c]=y}})}
+let CP=null;
+function charPy(){if(CP)return CP;CP={};const add=(h,p)=>{const cs=[...h].filter(isHan),ss=sylls(p);if(cs.length&&cs.length===ss.length)cs.forEach((c,i)=>{if(!CP[c])CP[c]=ss[i]})};
+ const ws=words();for(const w of ws)if([...w.h].length===1)add(w.h,w.p);for(const w of ws)add(w.h,w.p);
+ for(const k in GL)add(k,GL[k].split('|')[0]);for(const x of SEN)add(x[1].replace(/ /g,''),x[2]);return CP}
+const TNm=['neutro','1º tom (alto e reto)','2º tom (subindo)','3º tom (desce e sobe)','4º tom (descendo)'];
+const same=(a,b)=>{if(a===b)return 2;const A=CP[a],B=CP[b];if(A&&B&&A.b===B.b&&(A.t===B.t||!A.t||!B.t))return 1;return 0};
+function align(T,H){const n=T.length,m=H.length,D=[...Array(n+1)].map(()=>Array(m+1).fill(0));
+ for(let i=0;i<=n;i++)D[i][0]=i;for(let j=0;j<=m;j++)D[0][j]=j;
+ for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)D[i][j]=Math.min(D[i-1][j-1]+(same(T[i-1],H[j-1])?0:1),D[i-1][j]+1,D[i][j-1]+1);
+ const ops=[];let i=n,j=m;
+ while(i>0||j>0){if(i>0&&j>0&&D[i][j]===D[i-1][j-1]+(same(T[i-1],H[j-1])?0:1)){ops.unshift({t:T[i-1],h:H[j-1],k:same(T[i-1],H[j-1])?'ok':'sub'});i--;j--}
+  else if(i>0&&D[i][j]===D[i-1][j]+1){ops.unshift({t:T[i-1],k:'miss'});i--}else{ops.unshift({h:H[j-1],k:'extra'});j--}}
+ const ok=ops.filter(o=>o.k==='ok').length;return{ops,score:n?ok/n:0}}
+const PAIRS=[['zh','z','zh tem a língua curvada para trás; z é reto, atrás dos dentes'],['ch','c','ch com a língua curvada; c reto, com sopro'],['sh','s','sh com a língua curvada; s reto, atrás dos dentes'],['n','l','n sai pelo nariz; l com a ponta da língua'],['q','ch','q com os lábios abertos e a língua baixa; ch com a língua curvada'],['x','sh','x com a língua baixa e os lábios estirados; sh com a língua curvada'],['j','zh','j com a língua baixa; zh com a língua curvada'],['b','p','p tem um sopro forte; b não'],['d','t','t tem um sopro forte; d não'],['g','k','k tem um sopro forte; g não']];
+const FIN=[['eng','en','termine en com a língua na frente; eng no fundo da boca'],['ing','in','termine in com a língua na frente; ing no fundo da boca'],['ang','an','termine an com a língua na frente; ang no fundo da boca'],['v','u','ü se faz com os lábios arredondados dizendo "i"']];
+const ini=b=>(b.match(/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])/)||[''])[0];
+function hint(e,h){const a=ini(e.b),b=ini(h.b);for(const[x,y,m]of PAIRS)if((a===x&&b===y)||(a===y&&b===x))return m;
+ const fa=e.b.slice(a.length),fb=h.b.slice(b.length);for(const[x,y,m]of FIN)if((fa.endsWith(x)&&fb.endsWith(y))||(fa.endsWith(y)&&fb.endsWith(x)))return m;return''}
+function evalSpeech(q,alts){charPy();const T=[...q.zh].filter(isHan);const ts=sylls(q.py);const tp=ts.length===T.length?ts:T.map(c=>CP[c]||null);
+ let best=null;for(const a of alts){const H=[...a].filter(isHan);const r=align(T,H);r.raw=a;if(!best||r.score>best.score)best=r}
+ best.tp=tp;return best}
+function triesHtml(q,r,n){let ti=0;const chips=[],notes=[];
+ for(const o of r.ops){if(o.k==='extra')continue;const e=r.tp[ti++]||CP[o.t]||{o:'',b:'',t:0};const hp=o.h?CP[o.h]:null;let cls=o.k,lab='';
+  if(o.k==='sub'){if(hp&&hp.b===e.b&&hp.t!==e.t){cls='tone';lab='tom';notes.push(`<li><b class=zh>${esc(o.t)}</b> ${esc(e.o)}: tom trocado. O certo é o ${TNm[e.t]}; saiu algo como ${esc(hp.o)}, ${TNm[hp.t]}.</li>`)}
+   else{lab='som';const hn=hp?hint(e,hp):'';notes.push(`<li><b class=zh>${esc(o.t)}</b> ${esc(e.o)}: som diferente. Entendi <b class=zh>${esc(o.h)}</b>${hp?' '+esc(hp.o):''}.${hn?' Dica: '+esc(hn)+'.':''}</li>`)}}
+  if(o.k==='miss'){lab='não captado';notes.push(`<li><b class=zh>${esc(o.t)}</b> ${esc(e.o)}: não foi captado. Fale um pouco mais alto e sem pressa.</li>`)}
+  chips.push(`<span class="${cls}"><b class=zh>${esc(o.t)}</b><i>${esc(e.o)}</i><small>${o.k==='ok'?(o.h&&o.h!==o.t?'ouvi '+esc(o.h)+' (mesmo som)':'certo'):o.h?'ouvi '+esc(o.h):esc(lab)}</small></span>`)}
+ const extra=r.ops.filter(o=>o.k==='extra').map(o=>o.h).join('');const heardPy=[...r.raw].filter(isHan).map(c=>CP[c]?.o||'').join(' ');
+ const pc=Math.round(r.score*100),ok=r.score>=.8;
+ return`<div class="fullq try"><div class=row style="justify-content:space-between"><b>Tentativa ${n}</b><span class="${ok?'okt':'not'}">${pc}% ${r.score>=1?'· perfeito':ok?'· quase lá':'· tente de novo'}</span></div>
+ <p style="margin:6px 0">Ouvi: <span class=zh style="font-size:22px">${esc(r.raw||'(nada)')}</span> ${[...r.raw].some(isHan)?`<span class=py style="font-size:15px">${esc(heardPy)}</span>`:r.raw?'<span class=mut>(o reconhecimento entendeu outra língua)</span>':''}</p>
+ <div class="seg pro">${chips.join('')}</div>${notes.length?`<ul class=sm style="margin:10px 0 0;padding-left:20px">${notes.join('')}</ul>`:''}${extra&&T1(q)?'':extra?`<p class="sm mut" style="margin:8px 0 0">Também ouvi: <span class=zh>${esc(extra)}</span></p>`:''}</div>`}
+const T1=q=>[...q.zh].filter(isHan).length===1;
+let beepCtx=null;function beep(){try{beepCtx=beepCtx||new (window.AudioContext||window.webkitAudioContext)();const o=beepCtx.createOscillator(),g=beepCtx.createGain();o.frequency.value=880;g.gain.value=.08;o.connect(g);g.connect(beepCtx.destination);o.start();o.stop(beepCtx.currentTime+.09)}catch(e){}}
+function speakUI(q){loadPP();P.tries=0;P.best=0;let rec=null,live=false;const st=t=>$('#mst').innerHTML=t,mic=$('#mic');
+ const next=ok=>{if(P.ans)return;P.ans=true;try{rec&&rec.abort()}catch(e){}record(ok);P.i++;if(P.i<P.qs.length)qView();else vPraticar()};
+ $('#qau2').onclick=()=>{if(live)return;say(q.zh,.75)};
+ $('#fin').onclick=()=>next(P.best>=.8);
+ $('#self').onclick=()=>{if(live)try{rec.abort()}catch(e){}say(q.zh,.75);st(`<p>Como foi sua pronúncia?</p><div class=row><button class=pri id=sy>Saiu bem</button><button class=ghost id=sn>Preciso treinar</button></div>`);$('#sy').onclick=()=>next(true);$('#sn').onclick=()=>next(false)};
+ if(!mic)return;
+ const idle=()=>{live=false;mic.textContent=P.tries?'Tentar de novo':'Falar agora';mic.classList.remove('rec')};
+ mic.onclick=()=>{if(live){try{rec.stop()}catch(e){}st('<span class=dot></span> Analisando…');return}
+  try{speechSynthesis.cancel()}catch(e){}
+  const r=rec=new SR();r.lang='zh-CN';r.interimResults=true;r.maxAlternatives=5;r.continuous=false;let got=false,err='';
+  live=true;mic.textContent='Parar';mic.classList.add('rec');st('<span class="dot on"></span> Ouvindo… pode falar.');
+  r.onspeechstart=()=>st('<span class="dot on"></span> Captando sua voz…');
+  r.onspeechend=()=>st('<span class=dot></span> Analisando…');
+  r.onresult=async e=>{const res=e.results[e.results.length-1];const txt=[...e.results].map(x=>x[0].transcript).join('');
+   if(!res.isFinal){st(`<span class="dot on"></span> Ouvindo: <span class=zh style="font-size:20px">${esc(txt)}</span>`);return}
+   got=true;const alts=[...res].map(a=>a.transcript);charPy();await Promise.race([loadPP(),new Promise(z=>setTimeout(z,3000))]);fillPy(alts.join(''));const r2=evalSpeech(q,alts);P.tries++;P.best=Math.max(P.best,r2.score);
+   $('#tries').insertAdjacentHTML('afterbegin',triesHtml(q,r2,P.tries));
+   st(r2.score>=1?'<span class=okt>Perfeito! Você pode seguir ou tentar de novo.</span>':r2.score>=.8?'<span class=okt>Quase lá.</span> Veja abaixo o caractere a ajustar e tente de novo, ou siga.':'Veja abaixo o que mudar, ouça o modelo e tente de novo.');$('#fin').hidden=false;$('#fin').classList.add('pri');$('#fin').classList.remove('ghost')};
+  r.onerror=e=>{err=e.error;const M={'no-speech':'Não ouvi nada. Toque em "Tentar de novo" e comece a falar logo depois do sinal.','audio-capture':'Nenhum microfone encontrado. Confira se ele está conectado e liberado.','not-allowed':'O microfone está bloqueado para este site. Libere-o no cadeado da barra de endereço ou use "Avaliar eu mesmo".','service-not-allowed':'O reconhecimento de voz não está disponível aqui. Use "Avaliar eu mesmo".','network':'O reconhecimento de voz precisa de internet: o navegador envia o áudio para o serviço dele.','language-not-supported':'Este navegador não reconhece mandarim. Tente o Chrome ou o Edge.'};
+   if(err!=='aborted')st(esc(M[err]||'Não consegui ouvir ('+err+'). Tente de novo.'))};
+  r.onend=()=>{idle();if(!got&&!err)st('Nada foi reconhecido. Fale um pouco mais alto e perto do microfone, e tente de novo.')};
+  beep();setTimeout(()=>{try{r.start()}catch(e){idle();st('Não foi possível ligar o microfone aqui. Use "Avaliar eu mesmo".')}},150)}}
 function lcs(a,b){const m=Array(b.length+1).fill(0);for(const x of a){let p=0;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=x===b[j-1]?p+1:Math.max(m[j],m[j-1]);p=t}}return m[b.length]}
 function done(ok,extra){if(P.ans)return;P.ans=true;record(ok);const q=P.qs[P.i];
  let t=`<span class=${ok?'ok':'no'}>${ok?'Correto!':'Não foi dessa vez.'}</span>`;
