@@ -890,11 +890,16 @@ function pyKey(s){let L='',T='';for(const ch of s.normalize('NFD').toLowerCase()
 const toneOf=p=>{const k=pyKey(p).split('|')[1];return k.length===1?+k:0};
 
 /* ---------- áudio ---------- */
-let zv=null;const lv=()=>{try{const v=speechSynthesis.getVoices();zv=v.find(x=>/^zh[-_]CN/i.test(x.lang))||v.find(x=>/^(zh|cmn)/i.test(x.lang))||null}catch(e){}};
-try{lv();speechSynthesis.onvoiceschanged=lv}catch(e){}
+let zv=null,ZV=[];
+const isMan=x=>/^(cmn|zh)([-_](cn|tw|sg|hans|hant))?([-_]|$)/i.test(x.lang)&&!/^(zh[-_]hk|yue)/i.test(x.lang)&&!/cantonese|粤|粵|hong kong/i.test(x.name);
+const vRank=x=>(/^(zh|cmn)[-_](cn|hans)/i.test(x.lang)?0:10)+(/liaoning|shaanxi|sichuan|henan|guangxi|wuu|jiangsu|dongbei/i.test(x.lang+x.name)?20:0)+(/natural|online|neural|premium|enhanced|aprimorad/i.test(x.name)?0:/google/i.test(x.name)?1:2);
+const lv=()=>{try{ZV=speechSynthesis.getVoices().filter(isMan).sort((a,b)=>vRank(a)-vRank(b));zv=ZV.find(x=>x.name===S.voice)||ZV[0]||null}catch(e){}try{if(cur==='plano')drawVoice()}catch(e){}};
+try{lv();speechSynthesis.addEventListener?.('voiceschanged',lv)}catch(e){}
+for(const ms of[500,1500,4000])setTimeout(()=>{if(!ZV.length)lv()},ms);
 async function say(t,rate=.85){
+ if(!zv)lv();
  if(zv){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=zv;u.lang=zv.lang;u.rate=rate;speechSynthesis.speak(u);return}catch(e){}}
- try{const tts=await window.claude?.use?.('tts');if(!tts){toast('Sem voz em chinês neste navegador');return}await tts.speak(t,{language:'zh-CN',rate:Math.max(.7,rate)})}catch(e){if(e?.code!=='viewer_stopped')toast('Áudio indisponível agora')}}
+ try{const tts=await window.claude?.use?.('tts');if(!tts){toast('Sem voz em chinês neste navegador. Veja Plano → Voz em chinês.');return}await tts.speak(t,{language:'zh-CN',rate:Math.max(.7,rate)})}catch(e){if(e?.code!=='viewer_stopped')toast('Áudio indisponível agora')}}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 
 /* ---------- metas e plano ---------- */
@@ -1175,6 +1180,24 @@ function vProg(){const t=today();let streak=0;for(let d=(L().min||L().rev||L().n
  </section>`}
 
 /* ================= PLANO ================= */
+function drawVoice(){const b=$('#vbox');if(!b)return;const has='speechSynthesis' in window;
+ if(!has||!ZV.length){b.innerHTML=`<h3>${has?'Nenhuma voz de mandarim encontrada':'Este navegador não fala texto em voz alta'}</h3>
+  <p>Como resolver, do mais simples para o mais trabalhoso:</p><ul>
+  <li><b>Microsoft Edge</b> (Windows, Mac, Android): já traz vozes de mandarim on-line, como Xiaoxiao.</li>
+  <li><b>Google Chrome</b> no computador: já traz a voz “Google 普通话”, que precisa de internet.</li>
+  <li><b>Windows</b>: Configurações → Hora e idioma → Fala → Adicionar vozes → Chinês (simplificado).</li>
+  <li><b>Android</b>: Configurações → Acessibilidade → Saída de conversão de texto em voz → mecanismo do Google → instalar dados de voz em chinês (mandarim).</li>
+  <li><b>iPad e iPhone</b>: Ajustes → Acessibilidade → Conteúdo Falado → Vozes → Chinês (China continental) → baixe uma voz, como Tingting.</li>
+  <li><b>Mac</b>: Ajustes do Sistema → Acessibilidade → Conteúdo Falado → Voz do sistema → Gerenciar vozes → Chinês (China continental).</li>
+  <li><b>Firefox</b> só usa as vozes do sistema; no Linux normalmente não há nenhuma em chinês.</li></ul>
+  <p class="sm mut">Depois de instalar uma voz, feche e abra o navegador de novo.</p><button id=vre>Procurar vozes de novo</button>`;
+  $('#vre').onclick=()=>{lv();drawVoice();toast(ZV.length?'Voz encontrada':'Ainda nenhuma voz de mandarim')};return}
+ b.innerHTML=`<div class=form><div><label for=vsel>Voz</label><select id=vsel>${ZV.map(v=>`<option value="${esc(v.name)}">${esc(v.name)} · ${esc(v.lang)}${v.localService?'':' · on-line'}</option>`).join('')}</select></div>
+  <div style="align-self:end"><button class=pri id=vtest>Testar voz</button></div></div>
+  <p class="sm mut" style="margin-top:10px">${ZV.length} ${ZV.length===1?'voz de mandarim encontrada':'vozes de mandarim encontradas'}. Vozes marcadas como on-line precisam de internet.</p>`;
+ $('#vsel').value=zv?.name||'';$('#vsel').onchange=e=>{S.voice=e.target.value;zv=ZV.find(x=>x.name===S.voice)||zv;save();say('你好，欢迎学习汉语。')};
+ $('#vtest').onclick=()=>say('你好，欢迎学习汉语。')}
+
 function vPlano(){const p=S.profile||{level:0,target:2,exam:add(today(),182),minutes:30,days:[1,2,3,4,5,6],newPer:0,rem:'20:00',exGoal:20,front:'zh'};
  app.innerHTML=`<section class="hero"><div class="wrap band" style="padding-bottom:0">
  <h1 style="color:#fff">${S.profile?'Seu plano de estudos':'Monte sua trilha até a prova HSK'}</h1><p style="opacity:.92;max-width:65ch">${S.profile?'Ajuste a meta, a data da prova ou o tempo disponível; o ritmo diário é recalculado na hora.':'Diga onde você está, aonde quer chegar e quanto tempo tem. O app distribui palavras novas, revisões e as seis habilidades da prova pela sua semana.'}</p>
@@ -1192,6 +1215,7 @@ function vPlano(){const p=S.profile||{level:0,target:2,exam:add(today(),182),min
  <div id=calc class=pace style="background:var(--soft);color:var(--ink)"></div>
  <div class=row style="margin-top:14px"><button class=pri>${S.profile?'Salvar plano':'Criar meu plano'}</button>${S.profile?'<button type=button class=ghost id=reset>Apagar todo o progresso</button>':''}</div>
  </form></div></section>
+ <section class="wrap band" id=voz><h2>Voz em chinês</h2><p class=mut style="max-width:70ch">O áudio usa as vozes instaladas no seu navegador e no sistema. Escolha uma voz de mandarim e teste.</p><div class=card id=vbox></div></section>
  <section class="wrap band"><h2>Como o plano funciona</h2>
  <div class=week style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
   <div class=day><b>Cartões todo dia</b>Revisões pendentes primeiro, depois as palavras novas do seu nível, com repetição espaçada.</div>
@@ -1215,6 +1239,7 @@ function vPlano(){const p=S.profile||{level:0,target:2,exam:add(today(),182),min
   if(first||lvChanged){for(const w of words())if(w.lv<=r.level&&!S.srs[w.h])S.srs[w.h]={e:2.5,i:21,n:3,l:0,seen:1,d:add(today(),7+rnd(21))}}
   S.profile=r;if(first||!S.plan||lvChanged)S.plan={start:today(),startLearned:learned()};else S.plan={start:today(),startLearned:learned()-L().nw};
   save();toast(first?'Plano criado! Vamos começar.':'Plano atualizado');go('hoje')};
+ drawVoice();
  const rs=$('#reset');if(rs)rs.onclick=()=>{rs.outerHTML=`<span class=row><b>Apagar cartões, histórico e plano?</b><button type=button class=pri id=rsy>Sim, apagar tudo</button><button type=button class=ghost id=rsn>Cancelar</button></span>`;$('#rsn').onclick=vPlano;$('#rsy').onclick=()=>{const old=JSON.stringify(S);S=DEF();reindex();save();go('plano');undoT('Progresso apagado',()=>{S=Object.assign(DEF(),JSON.parse(old));reindex();save();go('hoje')})}};
 }
 
